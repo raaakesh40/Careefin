@@ -1,0 +1,5 @@
+- [Express proxy body parser gotcha](express-proxy-body-parser.md) — never apply express.json() globally when proxy middleware is present; only apply to Express-owned routes
+- [Firebase service account key formatting](firebase-sa-key.md) — private key newlines must be escaped as \n or JSON.parse breaks with "Unterminated string"
+- [Prisma on Replit first run](prisma-replit-first-run.md) — new Replit DB needs `prisma db push` before first use; tables don't auto-create
+- [Next.js on Replit dev origins](nextjs-replit-dev-origins.md) — add allowedDevOrigins to next.config to avoid cross-origin warnings
+- [MCQ interview answer format](mcq-interview-format.md) — generateQuestion returns JSON {question,options}; InterviewClient uses tap-to-select MCQ UI with multi-select toggle and "Other" option

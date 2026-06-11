@@ -1,0 +1,94 @@
+modules = ["nodejs-20", "web", "bash"]
+
+[deployment]
+router = "application"
+deploymentTarget = "vm"
+run = ["bash", "-c", "(cd /home/runner/workspace/.migration-backup && HOSTNAME=0.0.0.0 PORT=3000 pnpm --filter @workspace/career-platform run start) & (cd /home/runner/workspace && CAREER_PLATFORM_URL=http://localhost:3000 PORT=5000 pnpm --filter @workspace/api-server run start)"]
+build = ["bash", "-c", "cd /home/runner/workspace/.migration-backup && pnpm install && pnpm --filter @workspace/career-platform run build && cd /home/runner/workspace && pnpm install && BASE_PATH=/admin-portal/ pnpm --filter @workspace/admin-portal run build && pnpm --filter @workspace/api-server run build"]
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Career Platform"
+
+[[workflows.workflow]]
+name = "Career Platform"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "(cd .migration-backup && PORT=3000 pnpm --filter @workspace/career-platform run dev &) && CAREER_PLATFORM_URL=http://localhost:3000 PORT=5000 NODE_ENV=development pnpm --filter @workspace/api-server run start"
+waitForPort = 5000
+
+[agent]
+stack = "BEST_EFFORT_FALLBACK"
+expertMode = true
+integrations = ["javascript_log_in_with_replit:2.0.0", "javascript_gemini_ai_integrations:2.0.0", "javascript_database:1.0.0"]
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET = "careefin-e9260.firebasestorage.app"
+NEXT_PUBLIC_FIREBASE_PROJECT_ID = "careefin-e9260"
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID = "912101970898"
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN = "careefin-e9260.firebaseapp.com"
+NEXT_PUBLIC_FIREBASE_APP_ID = "1:912101970898:web:92fbd76bb8d49c0fe9ee0b"
+NEXT_PUBLIC_FIREBASE_API_KEY = "AIzaSyD9KAvJvbc8WUuFp6cUwqWRQuWUAICeMYc"
+ADMIN_PASSWORD = "86425296301209neha"
+ADMIN_USERNAME = "Careefin_admin"
+BASE_PATH = "/admin-portal/"
+PORT = "3002"
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 3002
+externalPort = 3003
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 8081
+
+[[ports]]
+localPort = 19996
+externalPort = 3000
+
+[[ports]]
+localPort = 25580
+externalPort = 3002
+
+[nix]
+channel = "stable-25_05"
+packages = ["nano"]

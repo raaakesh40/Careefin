@@ -1,0 +1,40 @@
+Update the recommendation generation rules with a strict minimum-list and government-career fill system.
+
+Plan:
+The app already generates career recommendations.
+Now we need to enforce minimum list sizes and a special government-career fallback rule.
+
+List size rules:
+- Best for you must contain at least 10 careers
+- 2nd best for you must contain at least 15 careers
+- 3rd best for you must contain at least 25 careers
+
+Generation rule:
+- First generate all careers that match the student profile naturally.
+- If the profile-based careers are fewer than the minimum required for a list, fill the remaining slots with eligible government career options.
+- This rule applies to all three lists.
+
+Government career rule:
+- Do NOT suggest direct government posts/jobs by default.
+- In India, many government careers are grouped through exams and selection processes.
+- For grouped government careers, suggest the exam/group itself, not a single post.
+- Example: suggest the exam route or career group, not a specific post title.
+- Only suggest a direct government job/post if that specific post is separately conducted or individually selected outside a grouped exam structure.
+
+Government card structure:
+For grouped government career cards, include one extra field:
+- Jobs through this exam
+
+What to build:
+1. Update recommendation logic so each list has a minimum size.
+2. Add fallback filling from government career options when needed.
+3. Distinguish grouped govt exam careers from direct govt posts.
+4. Add the "Jobs through this exam" field to grouped government cards.
+5. Keep the card UI compact and scan-friendly.
+6. Keep the existing ranking and profile-matching logic unchanged.
+
+Important:
+- Do not replace profile-matched careers with govt careers if enough profile-matched careers already exist.
+- Govt careers should only fill missing slots after profile-based suggestions are added.
+- Keep govt cards clearly labeled as exam/group routes.
+- Keep the presentation short, compact, and mobile-friendly.

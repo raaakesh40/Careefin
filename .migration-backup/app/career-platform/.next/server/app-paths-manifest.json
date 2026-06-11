@@ -1,0 +1,4 @@
+{
+  "/api/onboarding/stage/route": "app/api/onboarding/stage/route.js",
+  "/onboarding/stage/page": "app/onboarding/stage/page.js"
+}
